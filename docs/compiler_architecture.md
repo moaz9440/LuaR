@@ -1,0 +1,9 @@
+# Compiler architecture
+
+1. `compiler/lexer.rs` produces position-bearing tokens and file mode. `parser.rs` constructs the AST in `ast.rs`, using precedence parsing for expressions and recursive descent for statements.
+2. `project.rs` loads named modules and detects cycles. `inference.rs` collects preliminary named function signatures and marks eligible adaptive bindings.
+3. `backend.rs` lowers to safe Rust, including locally tagged operations and generated structural-record types. Expressions and qualified members carry exclusive-end source spans. Generated Rust lines and columns map to nested expression or member origins, with statement-start fallbacks. Closure bodies keep their own generated line boundaries.
+4. `driver.rs` invokes rustc for metadata-only checking, object/LLVM IR generation, or native linking. It maps rustc's short diagnostics back to the most specific mapped LuaR origin available. Debug emits opt-level 0 and Rust-generated debug metadata; release uses opt-level 3. Both keep checks for integer overflow. The tests measure equivalence for the numerical demo, not every program. Generated Rust source can be emitted explicitly for debugging.
+5. `runtime/prelude.rs` is embedded into generated Rust. `tooling.rs` provides test discovery, source indentation, Markdown declarations, and linting. The Python stdio server uses that same CLI to check and format source.
+
+There is no separate LuaR HIR or MIR, no direct LLVM API/binding, and no independent ownership analysis or optimization pipeline. rustc provides those stages downstream of generated Rust. Debugger locations refer to generated Rust, not LuaR source; diagnostic ranges are independent of debugger metadata. The short diagnostic format does not convey secondary spans; multiline ranges display the first affected line. The parser recovers at bounded top-level boundaries after syntax errors; lexing still stops at the first error.

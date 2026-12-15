@@ -1,0 +1,18 @@
+enum First
+    Ready(i32)
+    Waiting
+end
+enum Second
+    Ready
+end
+local value = First.Ready(7)
+match value do
+    First.Ready(n) =>
+        assert(n == 7)
+    First.Waiting =>
+        panic("unexpected Waiting")
+end
+match Second.Ready do
+    Second.Ready =>
+        assert(true)
+end

@@ -1,0 +1,11 @@
+import "status"
+from "status" import Status
+local one = status.Status.Ready(status.forty())
+match one do
+    status.Status.Ready(n) => assert(n == 40)
+    status.Status.Waiting => panic("unexpected Waiting")
+end
+match Status.Waiting do
+    Status.Ready(_) => panic("unexpected Ready")
+    Status.Waiting => print("modules ok")
+end

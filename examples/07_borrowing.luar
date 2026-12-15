@@ -1,0 +1,13 @@
+struct Player
+    name: string
+    health: i32
+end
+fn damage(who: &mut Player, amount: i32)
+    who.health = who.health - amount
+end
+local player = Player { name = "Alex", health = 100 }
+local a = &player
+local b = &player
+print(a.name, b.name)
+damage(&mut player, 10)
+print(player.health)

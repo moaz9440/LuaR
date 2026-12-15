@@ -1,0 +1,6 @@
+struct Player
+    name: string
+end
+local owner = Player { name = "Alex" }
+local next = owner
+print(next.name)

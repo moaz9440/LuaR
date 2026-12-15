@@ -1,0 +1,4 @@
+--!strict
+-- error: mismatched types
+local value = 100
+value = "hello"

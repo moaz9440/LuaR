@@ -1,0 +1,4 @@
+-- error: cannot assign twice
+local constant limit = 10
+limit = 20
+print(limit)

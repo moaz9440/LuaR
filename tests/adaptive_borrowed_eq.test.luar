@@ -1,0 +1,14 @@
+--!nonstrict
+fn label() -> string
+    return "ready"
+end
+local status = 1
+status = label()
+local ordinary: string = label()
+assert(ordinary == status)
+assert(status == ordinary)
+assert(status != "waiting")
+assert(status == status)
+assert(ordinary == "ready")
+status = 2
+assert(status == 2)

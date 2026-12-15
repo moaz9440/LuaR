@@ -1,0 +1,7 @@
+enum Status
+    Ready(i32)
+    Waiting
+end
+fn forty() -> i32
+    return 40
+end

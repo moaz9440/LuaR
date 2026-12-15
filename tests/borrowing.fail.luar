@@ -1,0 +1,5 @@
+-- error: cannot borrow
+local name = "Alex"
+local share = &name
+local exclusive = &mut name
+print(share, exclusive)

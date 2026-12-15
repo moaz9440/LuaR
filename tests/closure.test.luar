@@ -1,0 +1,20 @@
+fn inc(x: i32) -> i32
+    return x + 1
+end
+fn apply(f: fn(i32) -> i32, x: i32)
+    return f(x) + 0
+end
+fn first(a: &[life] string, _b: &string) -> &[life] string
+    return a
+end
+local count = 3
+local add = fn (x: i32) -> i32
+    return count + x
+end
+assert(add(4) == 7)
+assert(apply(inc, 8) == 9)
+local name = "LuaR"
+local chosen = first(&name, &"other")
+assert(*chosen == "LuaR")
+local c: char = 'é'
+assert(c == 'é')

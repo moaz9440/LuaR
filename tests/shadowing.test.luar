@@ -1,0 +1,17 @@
+--!nonstrict
+local stage = 1
+stage = "outer"
+if true then
+    local stage = 8
+    stage = stage + 2
+    assert(stage == 10)
+end
+assert(stage == "outer")
+local check = fn (stage: i32) -> i32
+    return stage + 1
+end
+assert(check(4) == 5)
+local print = fn (n: i32) -> i32
+    return n * 2
+end
+assert(print(3) == 6)

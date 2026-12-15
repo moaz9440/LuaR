@@ -1,0 +1,7 @@
+-- error: cannot find function
+if true then
+    local function hidden() -> i32
+        return 42
+    end
+end
+print(hidden())

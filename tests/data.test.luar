@@ -1,0 +1,21 @@
+enum State<T>
+    Ready(T)
+    Waiting
+end
+local record = { name = "Ada", nested = { count = 1 } }
+record.nested.count = 7
+assert(record.name == "Ada")
+local s = Ready(record.nested.count)
+match s do
+    Ready(n) =>
+        assert(n == 7)
+    Waiting =>
+        panic("unexpected variant")
+end
+local other: State<i32> = State.Waiting
+match other do
+    Ready(_) =>
+        panic("unexpected ready")
+    Waiting =>
+        assert(true)
+end

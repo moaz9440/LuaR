@@ -1,0 +1,70 @@
+{
+  "name": "luar-preview",
+  "displayName": "LuaR Preview",
+  "description": "Syntax and language-server integration for LuaR, not Lua.",
+  "publisher": "luar-local",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onLanguage:luar"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The LuaR server invokes a local compiler."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "luar",
+        "aliases": [
+          "LuaR"
+        ],
+        "extensions": [
+          ".luar"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "luar",
+        "scopeName": "source.luar",
+        "path": "./syntaxes/luar.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "LuaR",
+      "properties": {
+        "luar.compilerPath": {
+          "type": "string",
+          "default": "luar",
+          "scope": "machine",
+          "description": "LuaR compiler on PATH, or an absolute path to the compiler on the extension host."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package --allow-missing-repository"
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "2.26.1"
+  }
+}

@@ -1,0 +1,7 @@
+struct Player
+    name: string
+    health: i32
+    speed: f32
+end
+local player = Player { name = "Alex", health = 100, speed = 12.5 }
+print(player.name)

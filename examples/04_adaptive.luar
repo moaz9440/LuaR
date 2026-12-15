@@ -1,0 +1,7 @@
+--!nonstrict
+local value = 100
+print(value)
+if true then
+    value = "hello"
+end
+print(value)

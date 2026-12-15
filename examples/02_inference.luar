@@ -1,0 +1,5 @@
+--!strict
+local age = 25
+local name = "Alex"
+local active = true
+print(age, name, active)

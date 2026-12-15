@@ -1,0 +1,7 @@
+-- error: cannot assign
+local base = 40
+local function add(x: i32) -> i32
+    return base + x
+end
+base = 9
+print(add(2))

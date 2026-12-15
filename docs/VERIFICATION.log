@@ -1,0 +1,147 @@
+LuaR 0.1.0 progress verification — 2026-12-14
+Platform: Linux x86-64; glibc 2.39; Rust/Cargo 1.75.0; LLVM 17.0.6
+Source baseline: cargo fmt --check, cargo test --locked (8), cargo build --release --locked, tools/verify.sh (16/16): PASS
+
+Updated working copy: cargo fmt --check, cargo test --locked, cargo build --release --locked, tools/verify.sh, python3 tools/verify_native.py, cargo check --locked --target x86_64-pc-windows-msvc
+    Finished test [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests compiler/main.rs (target/debug/deps/luar-1ab5944649c93229)
+
+running 8 tests
+test unit_tests::formatter_preserves_comments_and_strings ... ok
+test unit_tests::lexer_rejects_invalid_input ... ok
+test unit_tests::lexer_reports_conflicting_directives ... ok
+test unit_tests::lexer_tracks_positions_and_escapes ... ok
+test unit_tests::parser_caps_diagnostic_count ... ok
+test unit_tests::parser_enforces_nesting_limit ... ok
+test unit_tests::parser_recovers_at_next_declaration ... ok
+test unit_tests::parser_rejects_malformed_blocks ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+    Finished release [optimized] target(s) in 0.01s
+PASS version
+PASS demo01
+PASS demo02
+PASS demo03 (rejected as expected)
+PASS demo04
+PASS demo05
+PASS demo06
+PASS demo06-moved (rejected as expected)
+PASS demo07
+PASS demo07-conflict (rejected as expected)
+<tmp>/debug
+PASS demo08-debug
+<tmp>/debug.ll
+<tmp>/release
+PASS demo08-release
+<tmp>/release.ll
+<tmp>/program.o
+<tmp>/host
+PASS explicit-target
+<tmp>/cpu
+PASS native-cpu
+<tmp>/generated.rs
+PASS adaptive.test.luar
+tests/adaptive_borrowed_eq.test.luar:5:1: warning: value assigned to `status` is never read
+  |
+5 | local status = 1
+  | ^
+warning: 1 warning emitted
+PASS adaptive_borrowed_eq.test.luar
+PASS borrowing.fail.luar
+tests/closure.test.luar:7:1: warning: unused variable: `_b`
+  |
+7 | fn first(a: &[life] string, _b: &string) -> &[life] string
+  | ^
+warning: 1 warning emitted
+PASS closure.test.luar
+PASS collections.test.luar
+PASS constant.fail.luar
+PASS control.test.luar
+PASS data.test.luar
+PASS exhaustive.fail.luar
+PASS lifetime.fail.luar
+PASS local_function.test.luar
+PASS local_function_borrow.fail.luar
+PASS local_function_recursive.fail.luar
+PASS local_function_scope.fail.luar
+PASS ownership.fail.luar
+PASS qualified_enums.test.luar
+PASS runtime.test.luar
+tests/shadowing.test.luar:2:1: warning: value assigned to `stage` is never read
+  |
+2 | local stage = 1
+  | ^
+warning: 1 warning emitted
+PASS shadowing.test.luar
+PASS strict.fail.luar
+PASS unary_assignment.fail.luar
+PASS undefined.fail.luar
+21/21 passed
+PASS 03_strict.fail.luar
+PASS 06_ownership.fail.luar
+PASS 07_borrowing.fail.luar
+3/3 passed
+PASS format-check (rejected as expected)
+.luar-build/debug/01_hello
+refusing to remove an unmarked or linked build directory
+PASS module-cycle (rejected as expected)
+PASS checked-overflow-debug (rejected as expected)
+PASS checked-index-debug (rejected as expected)
+PASS checked-overflow-release (rejected as expected)
+PASS checked-index-release (rejected as expected)
+PASS qualified-module
+PASS missing-module-member (rejected as expected)
+PASS nested-import (rejected as expected)
+PASS multi-error (rejected as expected)
+PASS parser recovery reports two errors
+PASS unsafe-disabled (rejected as expected)
+PASS deep-syntax (rejected as expected)
+PASS LSP initialize, diagnostics, completion, definition, hover, formatting, and semantic tokens
+All end-to-end checks passed.
+PASS native version, paths with spaces and Unicode, check, run, imports, and fixtures
+PASS native x86_64-unknown-linux-gnu debug/release output, object, publish, and clean guards
+PASS LSP initialize, diagnostics, completion, definition, hover, formatting, and semantic tokens
+PASS LSP initialize, diagnostics, completion, definition, hover, formatting, and semantic tokens
+All native smoke checks passed.
+    Finished dev [unoptimized + debuginfo] target(s) in 0.00s
+suite_exit=0
+
+Editor: npm ci; npm run package -- -o ../../dist/luar-preview-0.1.0.vsix; packaged activation mock: PASS
+
+Linux: xvfb-run -a node editors/vscode/test-desktop.cjs dist/luar-preview-0.1.0.vsix target/release/luar
+PASS installed VSIX: real desktop activation, native compiler diagnostics, and completion
+editor_exit=0
+
+Benchmark: python3 tools/benchmark.py
+OS: Linux-6.18.62-x86_64-with-glibc2.39
+CPU: x86_64
+model name	: Intel(R) Xeon(R) Processor
+rustc 1.75.0 (82e1608df 2023-12-21)
+binary: rustc
+commit-hash: 82e1608dfa6e0b5569232559e3d385fea5a93112
+commit-date: 2023-12-21
+host: x86_64-unknown-linux-gnu
+release: 1.75.0
+LLVM version: 17.0.6
+Checked i64 arithmetic; 10000000 iterations; expected stdout: 991448
+Build: ['<checkout>/target/release/luar', 'build', '--release', '-o', '<benchmark-temp>/LuaR', '<benchmark-temp>/arithmetic.luar']
+Build: ['rustc', '--edition=2021', '-C', 'overflow-checks=yes', '-C', 'opt-level=3', '-C', 'debuginfo=0', '<benchmark-temp>/arithmetic.rs', '-o', '<benchmark-temp>/Rust']
+LuaR build: 3 runs, median 230.81 ms, min 217.82 ms, max 231.18 ms
+Rust build: 3 runs, median 124.65 ms, min 121.93 ms, max 134.01 ms
+LuaR execution (including launch): 9 runs, median 44.81 ms, min 43.05 ms, max 45.62 ms
+Rust execution (including launch): 9 runs, median 45.24 ms, min 43.54 ms, max 64.01 ms
+PASS all executions matched; timings are workload- and host-specific.
+
+Windows CI and real Windows 10/11 CLI/VS Code execution: NOT RUN. The target check is not a link/run test.
+
+=== 2026-12-15 continuation ===
+Linux x86-64, glibc 2.39, Rust 1.75.0, rustc LLVM 17.0.6.
+PASS cargo fmt --check, cargo test --locked, cargo build --release --locked.
+PASS tools/verify.sh: 24/24 language fixtures; eight demo scenarios with expected success/failure and artifact checks; module and parser checks; LSP protocol.
+PASS python3 tools/verify_native.py dist/linux-x86_64/luar: Unicode/space paths, native debug/release, object generation, managed-directory checks, default/explicit Python LSP protocol.
+PASS cargo check --locked --target x86_64-pc-windows-msvc (Linux cross-check only; no linking/execution).
+PASS npm ci and VSIX packaging. npm reported eight dependency advisories in the full tooling install; this is not a clean security audit.
+PASS Xvfb + real VS Code 1.99.3 with the packaged VSIX and packaged compiler: activation, precise diagnostic range, completion.
+PASS python3 tools/benchmark.py: all checked i64 workload runs printed 991448. This is one host/workload and does not imply a general performance result.
+Native Windows execution, Windows-local VS Code and hosted CI: NOT RUN.

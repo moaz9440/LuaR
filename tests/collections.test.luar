@@ -1,0 +1,24 @@
+import "core"
+import "collections"
+local map: Map<string, i32> = collections.map()
+local key = "test"
+local old = collections.map_insert(&mut map, "test", 19)
+match old do
+    None =>
+        assert(true)
+    Some(_) =>
+        panic("map was not empty")
+end
+match collections.map_get(&map, &key) do
+    Some(n) =>
+        assert(*n == 19)
+    None =>
+        panic("missing key")
+end
+local set: Set<i32> = collections.set()
+assert(collections.set_insert(&mut set, 37))
+assert(not collections.set_insert(&mut set, 37))
+assert(collections.set_contains(&set, &37))
+local word = core.box("owned")
+assert(*word == "owned")
+core.drop(word)

@@ -1,0 +1,8 @@
+fn workload(limit: i64) -> i64
+    local result: i64 = 0
+    for i = 1, limit do
+        result = (result + i * i) % 1000003
+    end
+    return result
+end
+print(workload(50000))

@@ -1,0 +1,21 @@
+local base = 40
+local function add(x: i32) -> i32
+    return base + x
+end
+assert(add(2) == 42)
+if true then
+    local function add(x: i32) -> i32
+        return x + 1
+    end
+    assert(add(2) == 3)
+end
+assert(add(2) == 42)
+local function = 7
+assert(function == 7)
+local counter = 0
+local function increment()
+    counter = counter + 1
+end
+increment()
+increment()
+assert(counter == 2)

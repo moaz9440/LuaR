@@ -1,0 +1,34 @@
+--!nonstrict
+import "mixed"
+import "math"
+import "collections"
+import "string"
+import "io"
+from "core" import parse_int
+assert(mixed.double(5) == 10)
+assert(math.sqrt(81.0) == 9.0)
+assert(math.PI > 3.14)
+local letters = "É" .. "a"
+assert(string.len(&letters) == 2)
+local xs: Vec<i32> = collections.vec()
+collections.push(&mut xs, 18)
+assert(collections.len(&xs) == 1)
+match collections.pop(&mut xs) do
+    Some(n) =>
+        assert(n == 18)
+    None =>
+        panic("expected a value")
+end
+match parse_int(&"3") do
+    Ok(n) =>
+        assert(n == 3)
+    Err(e) =>
+        panic(e)
+end
+local filename = "examples/01_hello.luar"
+match io.read_file(&filename) do
+    Ok(text) =>
+        assert(string.contains(&text, &"Hello from LuaR!"))
+    Err(e) =>
+        panic(e)
+end

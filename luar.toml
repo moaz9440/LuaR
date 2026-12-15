@@ -1,0 +1,4 @@
+[package]
+name = "luar-examples"
+version = "0.1.0"
+entry = "examples/01_hello.luar"

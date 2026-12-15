@@ -1,0 +1,13 @@
+--!nonstrict
+local value = 1
+value = value + 3
+assert(value == 4)
+if false then
+    value = false
+else
+    value = "y"
+end
+assert(value == "y")
+local ordinary = 10
+ordinary = ordinary + 2
+assert(ordinary == 12)

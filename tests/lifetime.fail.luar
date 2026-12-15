@@ -1,0 +1,5 @@
+-- error: cannot return reference to local variable
+fn bad() -> &[a] string
+    local x = "short lived"
+    return &x
+end

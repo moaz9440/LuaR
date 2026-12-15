@@ -1,0 +1,16 @@
+{
+  "name": "LuaR",
+  "scopeName": "source.luar",
+  "patterns": [
+    { "match": "--!.*$", "name": "comment.line.directive.luar" },
+    { "match": "--.*$", "name": "comment.line.double-dash.luar" },
+    { "begin": "\"", "end": "\"|$", "name": "string.quoted.double.luar", "patterns": [{"match":"\\\\.","name":"constant.character.escape.luar"}] },
+    { "begin": "'", "end": "'|$", "name": "string.quoted.single.luar", "patterns": [{"match":"\\\\.","name":"constant.character.escape.luar"}] },
+    { "match": "\\blocal\\s+(function)\\s+([A-Za-z_][A-Za-z0-9_]*)", "captures": { "1": { "name": "storage.type.luar" }, "2": { "name": "entity.name.function.luar" } } },
+    { "match": "\\b(?:fn|struct|enum|local|constant|import|from|mut|move|unsafe)\\b", "name": "storage.type.luar" },
+    { "match": "\\b(?:if|then|elseif|else|for|in|while|do|end|return|break|continue|match|and|or|not)\\b", "name": "keyword.control.luar" },
+    { "match": "\\b(?:true|false)\\b", "name": "constant.language.luar" },
+    { "match": "\\b(?:[iu](?:8|16|32|64|128|size)|f32|f64|char|string|bool|void|Vec|Box|Option|Optional|Result|Map|Set)\\b", "name": "support.type.luar" },
+    { "match": "\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\\b", "name": "constant.numeric.luar" }
+  ]
+}

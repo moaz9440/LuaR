@@ -1,0 +1,31 @@
+fn fact(n: i32)
+    if n <= 1 then
+        return 1
+    end
+    return n * fact(n - 1)
+end
+fn add(a, b)
+    return a + b
+end
+fn identity<T>(v: T) -> T
+    return v
+end
+assert(fact(6) == 720)
+assert(add(3, 4) == 7)
+assert(identity("ok") == "ok")
+local sum = 0
+local xs = [1, 2, 3, 4]
+assert(xs[1] == 2)
+for x in xs do
+    if x == 2 then
+        continue
+    elseif x == 4 then
+        break
+    end
+    sum = sum + x
+end
+assert(sum == 4)
+while sum > 0 do
+    sum = sum - 1
+end
+assert(sum == 0)

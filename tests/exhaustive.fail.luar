@@ -1,0 +1,10 @@
+-- error: non-exhaustive patterns
+enum Flag
+    One
+    Two
+end
+local v = One
+match v do
+    One =>
+        print(1)
+end

@@ -1,0 +1,5 @@
+-- error: cannot find function
+local function recurse() -> i32
+    return recurse()
+end
+print(recurse())

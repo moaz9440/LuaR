@@ -1,0 +1,18 @@
+--!nonstrict
+fn identity(value)
+    return value
+end
+fn outer()
+    local function identity(value: string) -> string
+        return value
+    end
+    return identity("local")
+end
+assert(identity(7) == 7)
+assert(outer() == "local")
+local function identity() -> string
+    return "retyped"
+end
+local stage = 1
+stage = identity()
+assert(stage == "retyped")
